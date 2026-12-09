@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emsal Değer Hesaplayıcı</title>
+<style>
+:root{--bg:#eef1f4;--ink:#14212b;--mute:#5b6b78;--line:#c9d2da;--acc:#1f6f5c;--warn:#b4541a;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#101820;--ink:#e6edf2;--mute:#93a3b0;--line:#2b3a46;--acc:#4fc3a1;--warn:#e08a52;--card:#17222b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}
+p.sub{margin:0 0 20px;color:var(--mute)}
+.warn{border-left:3px solid var(--warn);padding:6px 10px;margin:0 0 20px;font-size:14px;color:var(--warn)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
+select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px}
+select:focus,input:focus,button:focus{outline:2px solid var(--acc);outline-offset:1px}
+button{grid-column:1/-1;font:inherit;font-weight:bold;background:var(--acc);color:#fff;border:0;border-radius:4px;padding:12px;cursor:pointer}
+#sonuc{margin-top:28px}
+.deger{font-size:44px;line-height:1.1;font-weight:bold;letter-spacing:-.5px}
+.aralik{color:var(--mute);margin:4px 0 20px}
+.cetvel{position:relative;height:34px;margin:8px 0 6px}
+.cetvel .hat{position:absolute;top:16px;left:0;right:0;height:2px;background:var(--line)}
+.cetvel .band{position:absolute;top:10px;height:14px;background:var(--acc);opacity:.35;border-radius:2px}
+.cetvel .med{position:absolute;top:4px;width:3px;height:26px;background:var(--acc)}
+.alt{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.not{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Emsal Değer Hesaplayıcı</h1>
+<p class="sub">Benzer ilanların metrekare fiyatından tahmini değer.</p>
+<div id="ornek" class="warn" hidden>Şu an örnek veri gösteriliyor. Değerler gerçek piyasayı yansıtmaz.</div>
+<form id="f">
+<label>İlçe<select id="ilce"></select></label>
+<label>Mahalle<select id="mahalle"></select></label>
+<label>Tür<select id="tur"><option value="konut">Konut</option><option value="arsa">Arsa</option></select></label>
+<label>Alan (m²)<input id="m2" type="number" min="1" required placeholder="örn. 110"></label>
+<button type="submit">Değeri hesapla</button>
+</form>
+<section id="sonuc" aria-live="polite"></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const tl=n=>Math.round(n).toLocaleString("tr-TR")+" ₺";
+let D=[];
+const q=(a,p)=>{const i=(a.length-1)*p,l=Math.floor(i),h=Math.ceil(i);return a[l]+(a[h]-a[l])*(i-l)};
+fetch("data.json").then(r=>r.json()).then(j=>{
+  D=j.emsaller;$("ornek").hidden=!j.ornek;
+  const il=[...new Set(D.map(x=>x.ilce))].sort();
+  $("ilce").innerHTML=il.map(x=>`<option>${x}</option>`).join("");
+  fill();
+}).catch(()=>{$("sonuc").textContent="data.json yüklenemedi."});
+function fill(){
+  const m=[...new Set(D.filter(x=>x.ilce===$("ilce").value).map(x=>x.mahalle))].sort();
+  $("mahalle").innerHTML='<option value="">Tüm mahalleler</option>'+m.map(x=>`<option>${x}</option>`).join("");
+}
+$("ilce").onchange=fill;
+$("f").onsubmit=e=>{
+  e.preventDefault();
+  const ilce=$("ilce").value,mah=$("mahalle").value,tur=$("tur").value,m2=+$("m2").value;
+  let set=D.filter(x=>x.ilce===ilce&&x.tur===tur&&(!mah||x.mahalle===mah));
+  let kapsam=mah||ilce+" geneli";
+  if(mah&&set.length<3){set=D.filter(x=>x.ilce===ilce&&x.tur===tur);kapsam=ilce+" geneli (mahallede emsal az)"}
+  if(set.length<3){$("sonuc").innerHTML="<p>Bu seçim için yeterli emsal yok (en az 3 gerekir).</p>";return}
+  let pm=set.map(x=>x.fiyat/x.m2).sort((a,b)=>a-b);
+  const q1=q(pm,.25),q3=q(pm,.75),iqr=q3-q1;
+  const temiz=pm.filter(v=>v>=q1-1.5*iqr&&v<=q3+1.5*iqr);
+  const med=q(temiz,.5),lo=q(temiz,.25),hi=q(temiz,.75);
+  const mn=temiz[0],mx=temiz[temiz.length-1],pos=v=>((v-mn)/(mx-mn||1)*100)+"%";
+  $("sonuc").innerHTML=`
+  <div class="deger">${tl(med*m2)}</div>
+  <div class="aralik">Olası aralık: ${tl(lo*m2)} – ${tl(hi*m2)}</div>
+  <div class="cetvel"><div class="hat"></div>
+   <div class="band" style="left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></div>
+   <div class="med" style="left:${pos(med)}"></div></div>
+  <div class="alt"><span>${tl(mn)}/m²</span><span>medyan ${tl(med)}/m²</span><span>${tl(mx)}/m²</span></div>
+  <p class="not">Kapsam: ${kapsam}. ${temiz.length} emsal kullanıldı${pm.length-temiz.length?`, ${pm.length-temiz.length} aykırı fiyat ayıklandı`:""}.</p>
+  <table><tr><th>Mahalle</th><th>m²</th><th>Fiyat</th><th>₺/m²</th></tr>
+  ${set.map(x=>`<tr><td>${x.mahalle}</td><td>${x.m2}</td><td>${tl(x.fiyat)}</td><td>${tl(x.fiyat/x.m2)}</td></tr>`).join("")}</table>`;
+};
+</script>
+</body>
+</html>
