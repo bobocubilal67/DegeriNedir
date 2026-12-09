@@ -53,59 +53,39 @@ ul.ay li{display:flex;justify-content:space-between;border-bottom:1px solid var(
 <fieldset><legend>Değeri etkileyen özellikler</legend><div id="oz" style="display:contents"></div></fieldset>
 <button type="submit">Değeri hesapla</button>
 </form>
+<p class="not"><a href="ekle.html" style="color:var(--acc)">Emsal ekle</a></p>
 <section id="sonuc" aria-live="polite"></section>
 </main>
+<script src="ortak.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const tl=n=>Math.round(n).toLocaleString("tr-TR")+" ₺";
 const q=(a,p)=>{const i=(a.length-1)*p,l=Math.floor(i),h=Math.ceil(i);return a[l]+(a[h]-a[l])*(i-l)};
-/* Etki katsayıları (%): varsayımdır, veriyle kalibre edilene kadar elle ayarlanabilir. */
-const K={
-konut:[
-{id:"yas",t:"Bina yaşı",o:[["0–5 yıl",8],["6–15 yıl",0],["16–25 yıl",-7],["26+ yıl",-14]],d:1},
-{id:"kat",t:"Kat",o:[["Zemin/bodrum",-6],["Ara kat",0],["En üst kat",-3]],d:1},
-{id:"otopark",t:"Otopark",o:[["Yok",0],["Açık",1.5],["Kapalı",3.5]],d:0},
-{id:"asansor",t:"Asansör",v:3},{id:"havuz",t:"Havuz",v:4},{id:"guvenlik",t:"Güvenlik",v:3},
-{id:"hastane",t:"Hastane yakın",v:2},{id:"okul",t:"Okul yakın",v:2},{id:"kamu",t:"Kamu kurumu yakın",v:1}],
-arsa:[
-{id:"imar",t:"İmar durumu",o:[["Konut imarlı",0],["Ticari imarlı",15],["Tarla/imarsız",-35]],d:0},
-{id:"egim",t:"Arazi eğimi",o:[["Düz",0],["Eğimli",-8]],d:0},
-{id:"yol",t:"Yola cephe",v:8},{id:"altyapi",t:"Elektrik-su-yol var",v:10},
-{id:"hastane",t:"Hastane yakın",v:2},{id:"okul",t:"Okul yakın",v:2}]};
 let D=[];
-function oz(){
-  $("oz").innerHTML=K[$("tur").value].map(k=>k.o
-   ?`<label>${k.t}<select id="o_${k.id}">${k.o.map((x,i)=>`<option value="${i}"${i===k.d?" selected":""}>${x[0]}</option>`).join("")}</select></label>`
-   :`<label class="cb"><input type="checkbox" id="o_${k.id}">${k.t}</label>`).join("");
-}
 function opts(sel,arr,bos){$(sel).innerHTML=(bos?`<option value="">${bos}</option>`:"")+arr.map(x=>`<option>${x}</option>`).join("")}
 const uniq=a=>[...new Set(a)].sort((a,b)=>a.localeCompare(b,"tr"));
 function fillIl(){opts("il",uniq(D.map(x=>x.il)));fillIlce()}
 function fillIlce(){opts("ilce",uniq(D.filter(x=>x.il===$("il").value).map(x=>x.ilce)));fillMah()}
 function fillMah(){opts("mahalle",uniq(D.filter(x=>x.il===$("il").value&&x.ilce===$("ilce").value).map(x=>x.mahalle)),"Tüm mahalleler")}
-$("il").onchange=fillIlce;$("ilce").onchange=fillMah;$("tur").onchange=oz;
-fetch("data.json").then(r=>r.json()).then(j=>{D=j.emsaller;$("ornek").hidden=!j.ornek;fillIl();oz()})
- .catch(()=>{$("sonuc").textContent="data.json yüklenemedi."});
+$("il").onchange=fillIlce;$("ilce").onchange=fillMah;$("tur").onchange=()=>ozForm("oz",$("tur").value);
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("emsaller.csv").then(r=>r.ok?r.text():"").catch(()=>"")]).then(([j,c])=>{
+  const el=parseCsv(c);
+  D=el.length?el.concat(j.ornek?[]:j.emsaller):j.emsaller;
+  $("ornek").hidden=!(j.ornek&&!el.length);
+  D.forEach(x=>{x.pmn=(x.fiyat/x.m2)/(1+topAy(ayarlar(x.tur,parseOz(x.oz)))/100)});
+  fillIl();ozForm("oz","konut");
+}).catch(()=>{$("sonuc").textContent="Veri yüklenemedi."});
 $("f").onsubmit=e=>{
   e.preventDefault();
   const il=$("il").value,ilce=$("ilce").value,mah=$("mahalle").value,tur=$("tur").value,m2=+$("m2").value;
   const base=D.filter(x=>x.il===il&&x.ilce===ilce&&x.tur===tur);
   let set=base.filter(x=>!mah||x.mahalle===mah),kapsam=mah||ilce+" geneli";
   if(mah&&set.length<3){set=base;kapsam=ilce+" geneli (mahallede emsal az)"}
-  if(set.length<3){$("sonuc").innerHTML="<p>Bu seçim için yeterli emsal yok (en az 3 gerekir).</p>";return}
-  const pm=set.map(x=>x.fiyat/x.m2).sort((a,b)=>a-b);
+  if(set.length<3){$("sonuc").innerHTML="<p>Bu seçim için yeterli emsal yok (en az 3 gerekir). <a href='ekle.html'>Emsal ekle</a></p>";return}
+  const pm=set.map(x=>x.pmn).sort((a,b)=>a-b);
   const q1=q(pm,.25),q3=q(pm,.75),iqr=q3-q1;
   const t=pm.filter(v=>v>=q1-1.5*iqr&&v<=q3+1.5*iqr);
   const med=q(t,.5),lo=q(t,.25),hi=q(t,.75),mn=t[0],mx=t[t.length-1];
   const pos=v=>((v-mn)/(mx-mn||1)*100)+"%";
-  let top=0;const ay=[];
-  K[tur].forEach(k=>{
-    let v=0,ad=k.t;
-    if(k.o){const s=k.o[+$("o_"+k.id).value];v=s[1];ad=k.t+": "+s[0]}
-    else if($("o_"+k.id).checked)v=k.v;
-    if(v){top+=v;ay.push([ad,v])}
-  });
-  const cl=Math.max(-40,Math.min(40,top)),f=1+cl/100;
+  const ay=ayarlar(tur,readOz(tur)),cl=topAy(ay),f=1+cl/100;
   $("sonuc").innerHTML=`
   <div class="deger">${tl(med*m2*f)}</div>
   <div class="aralik">Olası aralık: ${tl(lo*m2*f)} – ${tl(hi*m2*f)}</div>
@@ -115,7 +95,7 @@ $("f").onsubmit=e=>{
   <div class="alt"><span>${tl(mn)}/m²</span><span>medyan ${tl(med)}/m²</span><span>${tl(mx)}/m²</span></div>
   <ul class="ay">${ay.map(a=>`<li><span>${a[0]}</span><span class="${a[1]>0?"art":"eks"}">${a[1]>0?"+":""}${a[1]}%</span></li>`).join("")}
    <li><strong>Toplam ayarlama</strong><strong>${cl>0?"+":""}${cl}%</strong></li></ul>
-  <p class="not">Kapsam: ${kapsam}. ${t.length} emsal kullanıldı${pm.length-t.length?`, ${pm.length-t.length} aykırı fiyat ayıklandı`:""}. Ayarlama yüzdeleri varsayımdır; ortalama özellikli bir yapıya göre hesaplanır.</p>
+  <p class="not">Kapsam: ${kapsam}. ${t.length} emsal kullanıldı${pm.length-t.length?`, ${pm.length-t.length} aykırı fiyat ayıklandı`:""}. Emsallerin kendi özellikleri önce ortalamaya indirgenir, sonra seçtiğin özellikler eklenir. Yüzdeler varsayımdır.</p>
   <table><tr><th>Mahalle</th><th>m²</th><th>Fiyat</th><th>₺/m²</th></tr>
   ${set.map(x=>`<tr><td>${x.mahalle}</td><td>${x.m2}</td><td>${tl(x.fiyat)}</td><td>${tl(x.fiyat/x.m2)}</td></tr>`).join("")}</table>`;
 };
