@@ -1,0 +1,246 @@
+{
+ "ornek": true,
+ "guncelleme": "2026-12-09",
+ "emsaller": [
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Kozlu",
+   "tur": "konut",
+   "m2": 100,
+   "fiyat": 4893000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Kozlu",
+   "tur": "konut",
+   "m2": 120,
+   "fiyat": 6200000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Kozlu",
+   "tur": "konut",
+   "m2": 90,
+   "fiyat": 4071000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Kozlu",
+   "tur": "konut",
+   "m2": 120,
+   "fiyat": 6332000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Kozlu",
+   "tur": "konut",
+   "m2": 110,
+   "fiyat": 6235000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Kozlu",
+   "tur": "konut",
+   "m2": 90,
+   "fiyat": 4289000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Çaydamar",
+   "tur": "arsa",
+   "m2": 1000,
+   "fiyat": 8622000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Çaydamar",
+   "tur": "arsa",
+   "m2": 400,
+   "fiyat": 3953000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Çaydamar",
+   "tur": "arsa",
+   "m2": 500,
+   "fiyat": 4114000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Çaydamar",
+   "tur": "arsa",
+   "m2": 250,
+   "fiyat": 2472000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Çaydamar",
+   "tur": "arsa",
+   "m2": 500,
+   "fiyat": 4905000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Çaydamar",
+   "tur": "arsa",
+   "m2": 400,
+   "fiyat": 3238000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Meşrutiyet",
+   "tur": "konut",
+   "m2": 110,
+   "fiyat": 5366000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Meşrutiyet",
+   "tur": "konut",
+   "m2": 110,
+   "fiyat": 4529000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Meşrutiyet",
+   "tur": "konut",
+   "m2": 130,
+   "fiyat": 5811000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Meşrutiyet",
+   "tur": "konut",
+   "m2": 120,
+   "fiyat": 5650000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Meşrutiyet",
+   "tur": "konut",
+   "m2": 100,
+   "fiyat": 4343000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Merkez",
+   "mahalle": "Meşrutiyet",
+   "tur": "konut",
+   "m2": 110,
+   "fiyat": 4533000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Ereğli",
+   "mahalle": "Kdz. Ereğli Merkez",
+   "tur": "arsa",
+   "m2": 1000,
+   "fiyat": 15429000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Ereğli",
+   "mahalle": "Kdz. Ereğli Merkez",
+   "tur": "arsa",
+   "m2": 250,
+   "fiyat": 3929000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Ereğli",
+   "mahalle": "Kdz. Ereğli Merkez",
+   "tur": "arsa",
+   "m2": 1000,
+   "fiyat": 14860000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Ereğli",
+   "mahalle": "Kdz. Ereğli Merkez",
+   "tur": "arsa",
+   "m2": 500,
+   "fiyat": 7730000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Ereğli",
+   "mahalle": "Kdz. Ereğli Merkez",
+   "tur": "arsa",
+   "m2": 1000,
+   "fiyat": 12719000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Ereğli",
+   "mahalle": "Kdz. Ereğli Merkez",
+   "tur": "arsa",
+   "m2": 750,
+   "fiyat": 10811000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Alaplı",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 750,
+   "fiyat": 4803000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Alaplı",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 400,
+   "fiyat": 2447000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Alaplı",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 250,
+   "fiyat": 1420000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Alaplı",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 750,
+   "fiyat": 5059000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Alaplı",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 500,
+   "fiyat": 3268000
+  },
+  {
+   "il": "Zonguldak",
+   "ilce": "Alaplı",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 750,
+   "fiyat": 5168000
+  }
+ ]
+}
