@@ -241,6 +241,246 @@
    "tur": "arsa",
    "m2": 750,
    "fiyat": 5168000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "arsa",
+   "m2": 750,
+   "fiyat": 6591000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "arsa",
+   "m2": 500,
+   "fiyat": 3789000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "arsa",
+   "m2": 250,
+   "fiyat": 2021000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "arsa",
+   "m2": 750,
+   "fiyat": 7136000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "arsa",
+   "m2": 250,
+   "fiyat": 2019000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "arsa",
+   "m2": 1000,
+   "fiyat": 9010000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "konut",
+   "m2": 120,
+   "fiyat": 4107000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "konut",
+   "m2": 120,
+   "fiyat": 5177000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "konut",
+   "m2": 120,
+   "fiyat": 4090000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "konut",
+   "m2": 100,
+   "fiyat": 3288000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "konut",
+   "m2": 100,
+   "fiyat": 3807000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Kavallar",
+   "tur": "konut",
+   "m2": 130,
+   "fiyat": 4292000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Çarşı",
+   "tur": "konut",
+   "m2": 120,
+   "fiyat": 5608000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Çarşı",
+   "tur": "konut",
+   "m2": 90,
+   "fiyat": 4356000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Çarşı",
+   "tur": "konut",
+   "m2": 100,
+   "fiyat": 4524000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Çarşı",
+   "tur": "konut",
+   "m2": 120,
+   "fiyat": 5763000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Çarşı",
+   "tur": "konut",
+   "m2": 110,
+   "fiyat": 5313000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Merkez",
+   "mahalle": "Çarşı",
+   "tur": "konut",
+   "m2": 120,
+   "fiyat": 4821000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 250,
+   "fiyat": 1137000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 250,
+   "fiyat": 1392000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 250,
+   "fiyat": 1398000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 750,
+   "fiyat": 3344000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 400,
+   "fiyat": 1954000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "arsa",
+   "m2": 250,
+   "fiyat": 1424000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "konut",
+   "m2": 90,
+   "fiyat": 2393000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "konut",
+   "m2": 130,
+   "fiyat": 3546000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "konut",
+   "m2": 100,
+   "fiyat": 2847000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "konut",
+   "m2": 90,
+   "fiyat": 2402000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "konut",
+   "m2": 90,
+   "fiyat": 2700000
+  },
+  {
+   "il": "Bartın",
+   "ilce": "Ulus",
+   "mahalle": "Merkez",
+   "tur": "konut",
+   "m2": 130,
+   "fiyat": 3896000
   }
  ]
 }
