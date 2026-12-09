@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emsal Ekle</title>
+<style>
+:root{--bg:#eef1f4;--ink:#14212b;--mute:#5b6b78;--line:#c9d2da;--acc:#1f6f5c;--warn:#b4541a;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#101820;--ink:#e6edf2;--mute:#93a3b0;--line:#2b3a46;--acc:#4fc3a1;--warn:#e08a52;--card:#17222b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}
+p.sub{margin:0 0 20px;color:var(--mute)}
+.warn{border-left:3px solid var(--warn);padding:6px 10px;margin:0 0 20px;font-size:14px;color:var(--warn)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
+select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px}
+select:focus,input:focus,button:focus{outline:2px solid var(--acc);outline-offset:1px}
+button{grid-column:1/-1;font:inherit;font-weight:bold;background:var(--acc);color:#fff;border:0;border-radius:4px;padding:12px;cursor:pointer}
+#sonuc{margin-top:28px}
+.deger{font-size:44px;line-height:1.1;font-weight:bold;letter-spacing:-.5px}
+.aralik{color:var(--mute);margin:4px 0 20px}
+.cetvel{position:relative;height:34px;margin:8px 0 6px}
+.cetvel .hat{position:absolute;top:16px;left:0;right:0;height:2px;background:var(--line)}
+.cetvel .band{position:absolute;top:10px;height:14px;background:var(--acc);opacity:.35;border-radius:2px}
+.cetvel .med{position:absolute;top:4px;width:3px;height:26px;background:var(--acc)}
+.alt{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.not{font-size:13px;color:var(--mute);margin-top:12px}
+fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:4px;margin:0;padding:10px 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+legend{font-size:14px;color:var(--mute);padding:0 6px}
+label.cb{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+label.cb input{width:18px;height:18px;padding:0;accent-color:var(--acc)}
+ul.ay{list-style:none;padding:0;margin:12px 0 0;font-size:14px}
+ul.ay li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0}
+.art{color:var(--acc)}.eks{color:var(--warn)}
+</style>
+</head><body><main>
+<h1>Emsal Ekle</h1>
+<p class="sub">Bir ilanı gir, satırı kopyala, emsaller.csv dosyasına yapıştır.</p>
+<form id="f">
+<label>İl<input id="il" list="ill" required placeholder="Zonguldak"></label>
+<label>İlçe<input id="ilce" required placeholder="Merkez"></label>
+<label>Mahalle<input id="mahalle" required placeholder="Kozlu"></label>
+<label>Tür<select id="tur"><option value="konut">Konut</option><option value="arsa">Arsa</option></select></label>
+<label>Alan (m²)<input id="m2" type="number" min="1" required></label>
+<label>Fiyat (₺)<input id="fiyat" type="number" min="1" required></label>
+<fieldset><legend>Bu ilanın özellikleri</legend><div id="oz" style="display:contents"></div></fieldset>
+<button type="submit">Satırı oluştur</button>
+</form>
+<section id="sonuc" aria-live="polite"></section>
+<p class="not"><a href="index.html" style="color:var(--acc)">Hesaplayıcıya dön</a></p>
+</main>
+<script src="ortak.js"></script>
+<script>
+ozForm("oz","konut");
+$("tur").onchange=()=>ozForm("oz",$("tur").value);
+$("f").onsubmit=e=>{
+  e.preventDefault();
+  const tur=$("tur").value,tarih=new Date().toISOString().slice(0,10);
+  const v=x=>$(x).value.trim().replace(/,/g," ");
+  const satir=[v("il"),v("ilce"),v("mahalle"),tur,$("m2").value,$("fiyat").value,tarih,ozStr(tur,readOz(tur))].join(",");
+  $("sonuc").innerHTML=`<p class="not">Aşağıdaki satırı kopyala:</p>
+  <input id="satir" readonly value="${satir}" style="width:100%">
+  <button id="kop" type="button" style="margin-top:10px;width:100%">Kopyala</button>
+  <p class="not">Sonra <a style="color:var(--acc)" href="https://github.com/bobocubilal67/DegeriNedir/edit/main/emsaller.csv">emsaller.csv'yi aç</a>, en alta yeni satıra yapıştır ve Commit changes de. Birkaç dakikada sayfaya yansır.</p>`;
+  $("kop").onclick=async()=>{try{await navigator.clipboard.writeText(satir)}catch(_){$("satir").select()}$("kop").textContent="Kopyalandı"};
+};
+</script></body></html>
