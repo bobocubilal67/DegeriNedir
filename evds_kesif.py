@@ -22,7 +22,7 @@ if not isinstance(cats, list):
 
 bulunan = []
 for c in cats:
-    cid = c.get("CATEGORY_ID")
+        cid = int(c.get("CATEGORY_ID"))
     gruplar = get(f"datagroups/mode=2&code={cid}&type=json")
     if not isinstance(gruplar, list):
         continue
