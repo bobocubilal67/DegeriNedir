@@ -40,7 +40,7 @@ ul.ay li{display:flex;justify-content:space-between;border-bottom:1px solid var(
 .proj{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
 .proj h2{font-size:18px;margin:0 0 6px}
 .proj input{width:90px;display:inline-block;padding:6px 8px;margin:0 6px}
-.proj table{margin-top:10px}
+.proj table{margin-top:10px;font-size:13px}
 .proj small{display:block;color:var(--mute)}
 </style>
 </head>
@@ -93,20 +93,30 @@ Promise.all([fetch("data.json").then(r=>r.json()),fetch("emsaller.csv").then(r=>
 }).catch(()=>{$("sonuc").textContent="Veri yüklenemedi."});
 function kurProj(deger,il){
   const I=REF&&REF.iller||{};
-  const r=I[il]&&I[il].degisim!=null?I[il]:(I["Türkiye"]&&I["Türkiye"].degisim!=null?I["Türkiye"]:null);
-  const kay=r?(r===I[il]?il:"Türkiye")+" konut birim fiyatı, TCMB son 12 ay ("+r.donem+")":"";
-  const g0=r?r.degisim:"";
-  $("sonuc").insertAdjacentHTML("beforeend",`<section class="proj"><h2>Gelecek fiyat tahmini</h2>
-  <p class="not">Yıllık artış varsayımı: <input id="pg" inputmode="decimal" value="${g0}">%${kay?` <br>Başlangıç değeri: ${kay}. İstersen değiştir.`:" Bir oran gir."}</p>
+  const var_=x=>x&&(x.tahmin!=null||x.degisim!=null);
+  const r=var_(I[il])?I[il]:(var_(I["Türkiye"])?I["Türkiye"]:null);
+  const ad=r&&r===I[il]?il:"Türkiye";
+  let mg=null,dg=null,yg=null,info="";
+  if(r){
+    if(r.tahmin!=null){mg=r.tahmin;dg=r.tahmin_dusuk;yg=r.tahmin_yuksek}
+    else{mg=r.degisim;dg=Math.round(mg*5)/10;yg=Math.round(mg*12.5)/10}
+    const p=[];
+    if(r.degisim!=null)p.push("son 12 ay %"+r.degisim);
+    if(r.cagr3!=null)p.push("3 yıllık yıllık ortalama %"+r.cagr3);
+    if(r.cagr5!=null)p.push("5 yıllık yıllık ortalama %"+r.cagr5);
+    info=`<p class="not">Sayfa, TCMB'nin <strong>${ad}</strong> konut birim fiyatı serisinden kendi tahminini üretti. Geçmiş artış: ${p.join(", ")}. Model yıllık artış: <strong>%${mg}</strong> (aralık %${dg} – %${yg}).${r.satis_degisim!=null?` Konut satış adedi son 12 ayda öncekine göre ${r.satis_degisim>=0?"+":"−"}%${Math.abs(r.satis_degisim)}.`:""}</p>`;
+  }else info='<p class="not">Bu il için tahmin verisi yok. Aşağıya kendi oranını yazabilirsin.</p>';
+  $("sonuc").insertAdjacentHTML("beforeend",`<section class="proj"><h2>Gelecek fiyat tahmini</h2>${info}
   <div id="pt"></div>
-  <p class="not">Tutarlar TL cinsinden nominaldir (enflasyon dahil). Geçmiş artışın sürdüğü varsayılır, gerçek piyasa farklı olabilir. "Temkinli" sütunu artışın yarısını alır. Bu bir yatırım tavsiyesi değildir, ben finansal danışman değilim.${tur_arsa()?" Arsa için konut endeksi baz alınmıştır, arsa fiyatları farklı davranabilir.":""}</p></section>`);
+  <details><summary class="not">Kendi oranını dene</summary><p class="not">Yıllık artış (%): <input id="pg" inputmode="decimal" placeholder="boş = model"></p></details>
+  <p class="not">Tutarlar nominal TL'dir (enflasyon dahil). Tahmin, geçmiş fiyat serisinin istatistiksel devamıdır: son 12 ay %40, 3 yıllık ortalama %30, 5 yıllık ortalama %30 ağırlıkla; aralık geçmiş dalgalanmaya göre belirlenir. Faiz, kredi, imar, deprem gibi gelecekteki gelişmeleri bilemez. Yatırım tavsiyesi değildir, ben finansal danışman değilim.${tur_arsa()?" Arsa için konut endeksi baz alınmıştır, arsa fiyatları farklı davranabilir.":""}</p></section>`);
   const hesap=()=>{
-    const g=parseFloat($("pg").value.replace(",","."))/100;
-    if(isNaN(g)||g<=-0.9||g>3){$("pt").innerHTML="";return}
-    const sat=(ad,y)=>{const a=deger*Math.pow(1+g/2,y),b=deger*Math.pow(1+g,y);
-      const p=v=>{const d=Math.round((v/deger-1)*100);return `<small>${d>=0?"+":""}${d}%</small>`};
-      return `<tr><td>${ad}</td><td>${tl(a)}${p(a)}</td><td>${tl(b)}${p(b)}</td></tr>`};
-    $("pt").innerHTML=`<table><tr><th>Süre</th><th>Temkinli</th><th>Beklenen</th></tr>${sat("6 ay sonra",0.5)}${sat("1 yıl sonra",1)}${sat("3 yıl sonra",3)}</table>`;
+    const v=parseFloat(($("pg").value||"").replace(",","."));
+    let g=[dg,mg,yg],bs=["Düşük","Model","Yüksek"];
+    if(!isNaN(v)){const sp=(mg!=null&&dg!=null&&yg!=null)?(yg-dg)/2:Math.max(3,Math.abs(v)/4);g=[v-sp,v,v+sp];bs=["Düşük","Senin oranın","Yüksek"]}
+    if(g.some(x=>x==null||isNaN(x)||x<=-90||x>300)){$("pt").innerHTML="";return}
+    const sat=(a,y)=>`<tr><td>${a}</td>${g.map(x=>{const val=deger*Math.pow(1+x/100,y),d=Math.round((val/deger-1)*100);return `<td>${tl(val)}<small>${d>=0?"+":""}${d}%</small></td>`}).join("")}</tr>`;
+    $("pt").innerHTML=`<table><tr><th>Süre</th>${bs.map(b=>`<th>${b}</th>`).join("")}</tr>${sat("6 ay",0.5)}${sat("1 yıl",1)}${sat("3 yıl",3)}</table>`;
   };
   $("pg").oninput=hesap;hesap();
 }
