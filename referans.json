@@ -6,459 +6,536 @@
    "fiyat": 53848,
    "donem": "2026-Q3",
    "kira": 275.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 26.6
   },
   "İstanbul": {
    "fiyat": 90740,
    "donem": "2026-Q3",
    "kira": 475.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 32.0
   },
   "Ankara": {
    "fiyat": 49195,
    "donem": "2026-Q3",
    "kira": 254.1,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 27.6
   },
   "İzmir": {
    "fiyat": 57562,
    "donem": "2026-Q3",
    "kira": 295.6,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 22.3
   },
   "Adana": {
    "fiyat": 42872,
    "donem": "2026-Q3",
    "kira": 215.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 26.6
   },
   "Adıyaman": {
    "fiyat": 27083,
    "donem": "2026-Q3",
    "kira": 140.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 35.4
   },
   "Afyonkarahisar": {
    "fiyat": 35856,
    "donem": "2026-Q3",
    "kira": 177.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 24.8
   },
   "Ağrı": {
    "fiyat": 21958,
    "donem": "2026-Q3",
    "kira": 111.1,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 25.9
   },
   "Amasya": {
    "fiyat": 36622,
    "donem": "2026-Q3",
    "kira": 182.7,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 21.2
   },
   "Antalya": {
    "fiyat": 59313,
    "donem": "2026-Q3",
    "kira": 281.4,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 23.0
   },
   "Artvin": {
    "fiyat": 33333,
    "donem": "2026-Q3",
    "kira": 170.9,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 19.2
   },
   "Aydın": {
    "fiyat": 51655,
    "donem": "2026-Q3",
    "kira": 257.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 18.8
   },
   "Balıkesir": {
    "fiyat": 49836,
    "donem": "2026-Q3",
    "kira": 244.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 21.6
   },
   "Bilecik": {
    "fiyat": 34178,
    "donem": "2026-Q3",
    "kira": 181.8,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 18.5
   },
   "Bingöl": {
    "fiyat": 33656,
-   "donem": "2026-Q3"
+   "donem": "2026-Q3",
+   "degisim": 42.5
   },
   "Bitlis": {
    "fiyat": 25962,
    "donem": "2026-Q3",
    "kira": 125.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 13.9
   },
   "Bolu": {
    "fiyat": 45122,
    "donem": "2026-Q3",
    "kira": 225.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 29.3
   },
   "Burdur": {
    "fiyat": 35025,
    "donem": "2026-Q3",
    "kira": 171.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 11.3
   },
   "Bursa": {
    "fiyat": 42656,
    "donem": "2026-Q3",
    "kira": 220.4,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 23.7
   },
   "Çanakkale": {
    "fiyat": 54334,
    "donem": "2026-Q3",
    "kira": 266.7,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 21.8
   },
   "Çankırı": {
    "fiyat": 30534,
    "donem": "2026-Q3",
    "kira": 164.3,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 15.3
   },
   "Çorum": {
    "fiyat": 31429,
    "donem": "2026-Q3",
    "kira": 163.9,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 22.9
   },
   "Denizli": {
    "fiyat": 45303,
    "donem": "2026-Q3",
    "kira": 219.3,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 26.6
   },
   "Diyarbakır": {
    "fiyat": 37864,
    "donem": "2026-Q3",
    "kira": 196.3,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 25.0
   },
   "Edirne": {
    "fiyat": 45882,
    "donem": "2026-Q3",
    "kira": 234.6,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 15.5
   },
   "Elazığ": {
    "fiyat": 30544,
    "donem": "2026-Q3",
    "kira": 143.5,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 35.3
   },
   "Erzincan": {
    "fiyat": 35938,
    "donem": "2026-Q3",
    "kira": 173.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 18.1
   },
   "Erzurum": {
    "fiyat": 28220,
    "donem": "2026-Q3",
    "kira": 151.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 18.5
   },
   "Eskişehir": {
    "fiyat": 42528,
    "donem": "2026-Q3",
    "kira": 220.1,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 27.2
   },
   "Gaziantep": {
    "fiyat": 34586,
    "donem": "2026-Q3",
    "kira": 180.9,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 23.5
   },
   "Giresun": {
    "fiyat": 32727,
    "donem": "2026-Q3",
    "kira": 167.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 22.1
   },
   "Hatay": {
    "fiyat": 30435,
    "donem": "2026-Q3",
    "kira": 161.1,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 21.7
   },
   "Isparta": {
    "fiyat": 41912,
    "donem": "2026-Q3",
    "kira": 184.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 23.2
   },
   "Mersin": {
    "fiyat": 40856,
    "donem": "2026-Q3",
    "kira": 202.5,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 24.4
   },
   "Kars": {
    "fiyat": 27397,
    "donem": "2026-Q3",
    "kira": 142.9,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 19.0
   },
   "Kastamonu": {
    "fiyat": 39892,
    "donem": "2026-Q3",
    "kira": 173.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 20.3
   },
   "Kayseri": {
    "fiyat": 30835,
    "donem": "2026-Q3",
    "kira": 151.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 26.5
   },
   "Kırklareli": {
    "fiyat": 44009,
    "donem": "2026-Q3",
    "kira": 231.8,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 24.0
   },
   "Kırşehir": {
    "fiyat": 28226,
    "donem": "2026-Q3",
    "kira": 134.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 23.3
   },
   "Kocaeli": {
    "fiyat": 46780,
    "donem": "2026-Q3",
    "kira": 252.4,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 28.5
   },
   "Konya": {
    "fiyat": 36997,
    "donem": "2026-Q3",
    "kira": 190.9,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 22.5
   },
   "Kütahya": {
    "fiyat": 35246,
    "donem": "2026-Q3",
    "kira": 166.7,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 20.8
   },
   "Malatya": {
    "fiyat": 25132,
    "donem": "2026-Q3",
    "kira": 138.5,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 23.3
   },
   "Manisa": {
    "fiyat": 43019,
    "donem": "2026-Q3",
    "kira": 217.9,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 23.0
   },
   "Kahramanmaraş": {
    "fiyat": 30000,
    "donem": "2026-Q3",
    "kira": 151.5,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 17.4
   },
   "Mardin": {
    "fiyat": 23215,
    "donem": "2026-Q3",
    "kira": 115.5,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 25.0
   },
   "Muğla": {
    "fiyat": 85869,
    "donem": "2026-Q3",
    "kira": 383.4,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 15.4
   },
   "Muş": {
    "fiyat": 27570,
    "donem": "2026-Q3",
    "kira": 119.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 22.1
   },
   "Nevşehir": {
    "fiyat": 36834,
    "donem": "2026-Q3",
    "kira": 168.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 23.8
   },
   "Niğde": {
    "fiyat": 32732,
    "donem": "2026-Q3",
    "kira": 158.1,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 26.0
   },
   "Ordu": {
    "fiyat": 42715,
    "donem": "2026-Q3",
    "kira": 196.7,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 29.1
   },
   "Rize": {
    "fiyat": 42593,
    "donem": "2026-Q3",
    "kira": 200.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 33.1
   },
   "Sakarya": {
    "fiyat": 42608,
    "donem": "2026-Q3",
    "kira": 221.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 23.2
   },
   "Samsun": {
    "fiyat": 38074,
    "donem": "2026-Q3",
    "kira": 198.6,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 24.4
   },
   "Siirt": {
    "fiyat": 28155,
    "donem": "2026-Q3",
    "kira": 138.9,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 31.1
   },
   "Sinop": {
    "fiyat": 41892,
    "donem": "2026-Q3",
    "kira": 203.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 25.7
   },
   "Sivas": {
    "fiyat": 30000,
    "donem": "2026-Q3",
    "kira": 156.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 19.1
   },
   "Tekirdağ": {
    "fiyat": 43368,
    "donem": "2026-Q3",
    "kira": 235.1,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 20.7
   },
   "Osmaniye": {
    "fiyat": 26148,
    "donem": "2026-Q3",
    "kira": 135.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 20.9
   },
   "Düzce": {
    "fiyat": 32738,
    "donem": "2026-Q3",
    "kira": 186.1,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 20.0
   },
   "Tokat": {
    "fiyat": 36388,
    "donem": "2026-Q3",
    "kira": 177.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 26.3
   },
   "Trabzon": {
    "fiyat": 37500,
    "donem": "2026-Q3",
    "kira": 177.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 24.7
   },
   "Şanlıurfa": {
    "fiyat": 27010,
    "donem": "2026-Q3",
    "kira": 157.5,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 21.7
   },
   "Uşak": {
    "fiyat": 31765,
    "donem": "2026-Q3",
    "kira": 158.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 22.0
   },
   "Van": {
    "fiyat": 35714,
    "donem": "2026-Q3",
    "kira": 176.7,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 25.0
   },
   "Yozgat": {
    "fiyat": 27273,
    "donem": "2026-Q3",
    "kira": 133.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 19.0
   },
   "Zonguldak": {
    "fiyat": 41111,
    "donem": "2026-Q3",
    "kira": 215.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 21.5
   },
   "Aksaray": {
    "fiyat": 35084,
    "donem": "2026-Q3",
    "kira": 150.8,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 28.2
   },
   "Karaman": {
    "fiyat": 32432,
    "donem": "2026-Q3",
    "kira": 156.4,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 14.1
   },
   "Kırıkkale": {
    "fiyat": 29412,
    "donem": "2026-Q3",
    "kira": 156.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 21.6
   },
   "Batman": {
    "fiyat": 29032,
    "donem": "2026-Q3",
    "kira": 155.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 21.3
   },
   "Şırnak": {
    "fiyat": 27389,
-   "donem": "2026-Q3"
+   "donem": "2026-Q3",
+   "degisim": 23.5
   },
   "Bartın": {
    "fiyat": 49568,
    "donem": "2026-Q3",
    "kira": 233.0,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 29.1
   },
   "Iğdır": {
    "fiyat": 31344,
    "donem": "2026-Q3",
    "kira": 152.8,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 18.5
   },
   "Yalova": {
    "fiyat": 43942,
    "donem": "2026-Q3",
    "kira": 222.2,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 24.1
   },
   "Karabük": {
    "fiyat": 38000,
    "donem": "2026-Q3",
    "kira": 194.8,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 24.6
   },
   "Kilis": {
    "fiyat": 27092,
    "donem": "2026-Q3",
    "kira": 146.9,
-   "kira_donem": "2026-Q3"
+   "kira_donem": "2026-Q3",
+   "degisim": 27.6
   }
  }
 }
