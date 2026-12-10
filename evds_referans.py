@@ -1,4 +1,4 @@
-import os, json, sys, datetime, urllib.request, urllib.error
+import os, json, sys, time, datetime, urllib.request, urllib.error
 
 BASE = "https://evds3.tcmb.gov.tr/igmevdsms-dis/"
 KEY = os.environ.get("EVDS_KEY", "").strip()
@@ -10,21 +10,25 @@ hata = 0
 
 def get(path):
     global hata
-    req = urllib.request.Request(BASE + path, headers={"key": KEY, "User-Agent": "Mozilla/5.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            return json.loads(r.read().decode("utf-8"))
-    except Exception as e:
-        hata += 1
-        if hata <= 6:
-            govde = ""
-            if isinstance(e, urllib.error.HTTPError):
-                try:
-                    govde = e.read().decode("utf-8")[:200]
-                except Exception:
-                    pass
-            print("HATA", path[:100], repr(e)[:120], govde)
-        return None
+    for deneme in range(4):
+        req = urllib.request.Request(BASE + path, headers={"key": KEY, "User-Agent": "Mozilla/5.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            kalici = isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404)
+            if kalici or deneme == 3:
+                hata += 1
+                if hata <= 6:
+                    govde = ""
+                    if isinstance(e, urllib.error.HTTPError):
+                        try:
+                            govde = e.read().decode("utf-8")[:200]
+                        except Exception:
+                            pass
+                    print("HATA", path[:100], repr(e)[:120], govde)
+                return None
+            time.sleep(3 * (deneme + 1))
 
 def oku(liste, son_ek):
     seriler = {}
@@ -37,8 +41,8 @@ def oku(liste, son_ek):
     bas = f"01-01-{bugun.year - 2}"
     sonuc = {}
     kodlar = list(seriler)
-    for i in range(0, len(kodlar), 20):
-        parca = kodlar[i:i + 20]
+    for i in range(0, len(kodlar), 10):
+        parca = kodlar[i:i + 10]
         veri = get("series=" + "-".join(parca) + f"&startDate={bas}&endDate=31-12-2099&type=json")
         if not isinstance(veri, dict):
             continue
@@ -58,7 +62,7 @@ def oku(liste, son_ek):
     return seriler, sonuc
 
 def kira_listesi():
-    for kod in ("bie_birimkira", "bie_bk", "bie_birimkiralar"):
+    for kod in ("bie_bk", "bie_birimkira"):
         l = get(f"serieList/type=json&code={kod}")
         if isinstance(l, list) and any(str(s.get("SERIE_CODE", "")).startswith("TP.BK.") for s in l):
             print("Kira grubu:", kod)
@@ -88,7 +92,17 @@ if not isinstance(fl, list):
 fs, fiyat = oku(fl, " Konut Birim Fiyatları")
 print("Fiyat serisi:", len(fs), "| veri gelen:", len(fiyat))
 
-iller = {ad: {"fiyat": round(v[0]), "donem": v[1]} for ad, v in fiyat.items()}
+iller = {}
+try:
+    with open("referans.json", encoding="utf-8") as f:
+        iller = json.load(f).get("iller", {})
+    print("Onceki dosyadan il sayisi:", len(iller))
+except Exception:
+    pass
+for ad, v in fiyat.items():
+    iller.setdefault(ad, {})
+    iller[ad]["fiyat"] = round(v[0])
+    iller[ad]["donem"] = v[1]
 
 kl = kira_listesi()
 if kl:
