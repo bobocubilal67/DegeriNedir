@@ -64,10 +64,11 @@ function opts(sel,arr,bos){$(sel).innerHTML=(bos?`<option value="">${bos}</optio
 const uniq=a=>[...new Set(a)].sort((a,b)=>a.localeCompare(b,"tr"));
 function fillIl(){const rl=REF&&REF.iller?Object.keys(REF.iller).filter(k=>k!=="Türkiye"):[];opts("il",uniq(D.map(x=>x.il).concat(rl)));fillIlce()}
 function fillIlce(){const a=uniq(D.filter(x=>x.il===$("il").value).map(x=>x.ilce).concat(ILC.filter(x=>x.il===$("il").value).map(x=>x.ilce)).concat(ilcOf($("il").value)));if(a.length)opts("ilce",a);else $("ilce").innerHTML='<option value="">(tüm il)</option>';fillMah()}
-function fillMah(){opts("mahalle",uniq(D.filter(x=>x.il===$("il").value&&x.ilce===$("ilce").value).map(x=>x.mahalle)),"Tüm mahalleler")}
+function fillMah(){opts("mahalle",uniq(D.filter(x=>x.il===$("il").value&&x.ilce===$("ilce").value).map(x=>x.mahalle).concat(mhOf($("il").value,$("ilce").value))),"Tüm mahalleler")}
 $("il").onchange=fillIlce;$("ilce").onchange=fillMah;$("tur").onchange=()=>ozForm("oz",$("tur").value);
-let REF=null,ILC=[],NM={};
+let REF=null,ILC=[],NM={},MH={};
 const nz=s=>String(s||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").trim();
+function mhOf(il,ilce){const n=nz(il);for(const k in MH)if(nz(k)===n){for(const j in MH[k])if(nz(j)===nz(ilce))return MH[k][j];return[]}return[]}
 function ilcOf(il){const n=nz(il);for(const k in NM)if(nz(k)===n)return NM[k];for(const k in NM){const m=nz(k);if(m.startsWith(n)||n.startsWith(m))return NM[k]}return[]}
 function kiraHtml(il,tur,m2,deger,cp){cp=cp||1;
   const r=tur==="konut"&&REF&&REF.iller&&REF.iller[il];
@@ -83,6 +84,7 @@ Promise.all([fetch("data.json").then(r=>r.json()),fetch("emsaller.csv").then(r=>
   $("ornek").hidden=!(j.ornek&&!el.length);
   D.forEach(x=>{x.pmn=(x.fiyat/x.m2)/(1+topAy(ayarlar(x.tur,parseOz(x.oz)))/100)});
   fillIl();ozForm("oz","konut");
+  fetch("mahalleler.json").then(r=>r.ok?r.json():{}).then(m=>{MH=m||{};fillMah()}).catch(()=>{});
 }).catch(()=>{$("sonuc").textContent="Veri yüklenemedi."});
 $("f").onsubmit=e=>{
   e.preventDefault();
@@ -103,7 +105,7 @@ $("f").onsubmit=e=>{
     <ul class="ay">${ay0.map(a=>`<li><span>${a[0]}</span><span class="${a[1]>0?"art":"eks"}">${a[1]>0?"+":""}${a[1]}%</span></li>`).join("")}
      <li><strong>Toplam ayarlama</strong><strong>${cl0>0?"+":""}${cl0}%</strong></li></ul>
     ${kiraHtml(il,tur,m2,v0,cp)}
-    <p class="not">${ilNot} Dayanak: TCMB, ${il} konut birim fiyatı ortalaması ${tl(r0.fiyat)}/m² (${r0.donem}). Mahalle farklarını yansıtmaz. Daha doğru sonuç için <a href="ekle.html" style="color:var(--acc)">emsal ekle</a>.</p>`;
+    <p class="not">${ilNot} Dayanak: TCMB, ${il} konut birim fiyatı ortalaması ${tl(r0.fiyat)}/m² (${r0.donem}). Mahalle farklarını yansıtmaz.${mah?` Seçtiğin mahalle (${mah}) emsal girilmediği için hesaba yansımadı.`:""} Daha doğru sonuç için <a href="ekle.html" style="color:var(--acc)">emsal ekle</a>.</p>`;
     return}
   const pm=set.map(x=>x.pmn).sort((a,b)=>a-b);
   const q1=q(pm,.25),q3=q(pm,.75),iqr=q3-q1;
