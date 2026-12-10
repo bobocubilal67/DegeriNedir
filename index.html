@@ -62,11 +62,13 @@ const q=(a,p)=>{const i=(a.length-1)*p,l=Math.floor(i),h=Math.ceil(i);return a[l
 let D=[];
 function opts(sel,arr,bos){$(sel).innerHTML=(bos?`<option value="">${bos}</option>`:"")+arr.map(x=>`<option>${x}</option>`).join("")}
 const uniq=a=>[...new Set(a)].sort((a,b)=>a.localeCompare(b,"tr"));
-function fillIl(){opts("il",uniq(D.map(x=>x.il)));fillIlce()}
-function fillIlce(){opts("ilce",uniq(D.filter(x=>x.il===$("il").value).map(x=>x.ilce)));fillMah()}
+function fillIl(){const rl=REF&&REF.iller?Object.keys(REF.iller).filter(k=>k!=="Türkiye"):[];opts("il",uniq(D.map(x=>x.il).concat(rl)));fillIlce()}
+function fillIlce(){const a=uniq(D.filter(x=>x.il===$("il").value).map(x=>x.ilce));if(a.length)opts("ilce",a);else $("ilce").innerHTML='<option value="">(tüm il)</option>';fillMah()}
 function fillMah(){opts("mahalle",uniq(D.filter(x=>x.il===$("il").value&&x.ilce===$("ilce").value).map(x=>x.mahalle)),"Tüm mahalleler")}
 $("il").onchange=fillIlce;$("ilce").onchange=fillMah;$("tur").onchange=()=>ozForm("oz",$("tur").value);
-Promise.all([fetch("data.json").then(r=>r.json()),fetch("emsaller.csv").then(r=>r.ok?r.text():"").catch(()=>"")]).then(([j,c])=>{
+let REF=null;
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("emsaller.csv").then(r=>r.ok?r.text():"").catch(()=>""),fetch("referans.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,c,ref])=>{
+  REF=ref;
   const el=parseCsv(c);
   D=el.length?el.concat(j.ornek?[]:j.emsaller):j.emsaller;
   $("ornek").hidden=!(j.ornek&&!el.length);
@@ -79,13 +81,27 @@ $("f").onsubmit=e=>{
   const base=D.filter(x=>x.il===il&&x.ilce===ilce&&x.tur===tur);
   let set=base.filter(x=>!mah||x.mahalle===mah),kapsam=mah||ilce+" geneli";
   if(mah&&set.length<3){set=base;kapsam=ilce+" geneli (mahallede emsal az)"}
-  if(set.length<3){$("sonuc").innerHTML="<p>Bu seçim için yeterli emsal yok (en az 3 gerekir). <a href='ekle.html'>Emsal ekle</a></p>";return}
+  if(set.length<3){
+    const r0=tur==="konut"&&REF&&REF.iller&&REF.iller[il];
+    if(!r0){$("sonuc").innerHTML="<p>Bu seçim için yeterli emsal yok (en az 3 gerekir) ve arsa için resmî ortalama bulunmuyor. <a href='ekle.html' style='color:var(--acc)'>Emsal ekle</a></p>";return}
+    const ay0=ayarlar(tur,readOz(tur)),cl0=topAy(ay0),v0=r0.fiyat*m2*(1+cl0/100);
+    $("sonuc").innerHTML=`
+    <p class="not eks"><strong>Kaba tahmin:</strong> yeterli emsal olmadığı için il ortalamasından hesaplandı.</p>
+    <div class="deger">${tl(v0)}</div>
+    <div class="aralik">Geniş aralık: ${tl(v0*0.8)} – ${tl(v0*1.2)}</div>
+    <ul class="ay">${ay0.map(a=>`<li><span>${a[0]}</span><span class="${a[1]>0?"art":"eks"}">${a[1]>0?"+":""}${a[1]}%</span></li>`).join("")}
+     <li><strong>Toplam ayarlama</strong><strong>${cl0>0?"+":""}${cl0}%</strong></li></ul>
+    <p class="not">Dayanak: TCMB, ${il} konut birim fiyatı ortalaması ${tl(r0.fiyat)}/m² (${r0.donem}). Mahalle farklarını yansıtmaz. Daha doğru sonuç için <a href="ekle.html" style="color:var(--acc)">emsal ekle</a>.</p>`;
+    return}
   const pm=set.map(x=>x.pmn).sort((a,b)=>a-b);
   const q1=q(pm,.25),q3=q(pm,.75),iqr=q3-q1;
   const t=pm.filter(v=>v>=q1-1.5*iqr&&v<=q3+1.5*iqr);
   const med=q(t,.5),lo=q(t,.25),hi=q(t,.75),mn=t[0],mx=t[t.length-1];
   const pos=v=>((v-mn)/(mx-mn||1)*100)+"%";
   const ay=ayarlar(tur,readOz(tur)),cl=topAy(ay),f=1+cl/100;
+  const rf=tur==="konut"&&REF&&REF.iller&&REF.iller[il];
+  const fark=rf?Math.round((med*f/rf.fiyat-1)*100):0;
+  const refHtml=rf?`<p class="not"><strong>Resmî referans</strong> (TCMB, ${rf.donem}): ${il} ortalaması ${tl(rf.fiyat)}/m². Tahminin (${tl(med*f)}/m²) bu değerin %${Math.abs(fark)} ${fark>=0?"üstünde":"altında"}. Bu rakam ilin tüm konutlarının ortalamasıdır, mahalleye göre sapma normaldir.</p>`:"";
   $("sonuc").innerHTML=`
   <div class="deger">${tl(med*m2*f)}</div>
   <div class="aralik">Olası aralık: ${tl(lo*m2*f)} – ${tl(hi*m2*f)}</div>
@@ -93,6 +109,7 @@ $("f").onsubmit=e=>{
    <div class="band" style="left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></div>
    <div class="med" style="left:${pos(med)}"></div></div>
   <div class="alt"><span>${tl(mn)}/m²</span><span>medyan ${tl(med)}/m²</span><span>${tl(mx)}/m²</span></div>
+  ${refHtml}
   <ul class="ay">${ay.map(a=>`<li><span>${a[0]}</span><span class="${a[1]>0?"art":"eks"}">${a[1]>0?"+":""}${a[1]}%</span></li>`).join("")}
    <li><strong>Toplam ayarlama</strong><strong>${cl>0?"+":""}${cl}%</strong></li></ul>
   <p class="not">Kapsam: ${kapsam}. ${t.length} emsal kullanıldı${pm.length-t.length?`, ${pm.length-t.length} aykırı fiyat ayıklandı`:""}. Emsallerin kendi özellikleri önce ortalamaya indirgenir, sonra seçtiğin özellikler eklenir. Yüzdeler varsayımdır.</p>
