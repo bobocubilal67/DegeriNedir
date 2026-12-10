@@ -16,55 +16,91 @@ def get(path):
             return json.loads(r.read().decode("utf-8"))
     except Exception as e:
         hata += 1
-        govde = ""
-        if isinstance(e, urllib.error.HTTPError):
-            try:
-                govde = e.read().decode("utf-8")[:300]
-            except Exception:
-                pass
-        print("HATA", path[:120], repr(e)[:150], govde)
+        if hata <= 6:
+            govde = ""
+            if isinstance(e, urllib.error.HTTPError):
+                try:
+                    govde = e.read().decode("utf-8")[:200]
+                except Exception:
+                    pass
+            print("HATA", path[:100], repr(e)[:120], govde)
         return None
 
-liste = get("serieList/type=json&code=bie_birimfiyat")
-if not isinstance(liste, list):
-    print("Seri listesi alinamadi")
+def oku(liste, son_ek):
+    seriler = {}
+    for s in liste:
+        ad = str(s.get("SERIE_NAME", "")).strip()
+        kod = s.get("SERIE_CODE")
+        if kod and ad.endswith(son_ek):
+            seriler[kod] = ad[: -len(son_ek)].strip()
+    bugun = datetime.date.today()
+    bas = f"01-01-{bugun.year - 2}"
+    sonuc = {}
+    kodlar = list(seriler)
+    for i in range(0, len(kodlar), 20):
+        parca = kodlar[i:i + 20]
+        veri = get("series=" + "-".join(parca) + f"&startDate={bas}&endDate=31-12-2099&type=json")
+        if not isinstance(veri, dict):
+            continue
+        items = veri.get("items", [])
+        for kod in parca:
+            anahtar = kod.replace(".", "_")
+            son = None
+            for it in items:
+                v = it.get(anahtar)
+                if v not in (None, ""):
+                    try:
+                        son = (float(v), str(it.get("Tarih", "")))
+                    except ValueError:
+                        pass
+            if son:
+                sonuc[seriler[kod]] = son
+    return seriler, sonuc
+
+def kira_listesi():
+    for kod in ("bie_birimkira", "bie_bk", "bie_birimkiralar"):
+        l = get(f"serieList/type=json&code={kod}")
+        if isinstance(l, list) and any(str(s.get("SERIE_CODE", "")).startswith("TP.BK.") for s in l):
+            print("Kira grubu:", kod)
+            return l
+    print("Kira grubu tahminle bulunamadi, taraniyor...")
+    cats = get("categories/type=json")
+    if not isinstance(cats, list):
+        return None
+    for c in cats:
+        cid = int(float(c.get("CATEGORY_ID")))
+        gruplar = get(f"datagroups/mode=2&code={cid}&type=json")
+        if not isinstance(gruplar, list):
+            continue
+        for g in gruplar:
+            ad = str(g.get("DATAGROUP_NAME", "")).lower()
+            if "birim" in ad and "kira" in ad:
+                l = get("serieList/type=json&code=" + str(g.get("DATAGROUP_CODE")))
+                if isinstance(l, list) and l:
+                    print("Kira grubu:", g.get("DATAGROUP_CODE"), "|", g.get("DATAGROUP_NAME"))
+                    return l
+    return None
+
+fl = get("serieList/type=json&code=bie_birimfiyat")
+if not isinstance(fl, list):
+    print("Fiyat seri listesi alinamadi")
     sys.exit(1)
+fs, fiyat = oku(fl, " Konut Birim Fiyatları")
+print("Fiyat serisi:", len(fs), "| veri gelen:", len(fiyat))
 
-SON = " Konut Birim Fiyatları"
-seriler = {}
-for s in liste:
-    ad = str(s.get("SERIE_NAME", "")).strip()
-    kod = s.get("SERIE_CODE")
-    if kod and ad.endswith(SON):
-        seriler[kod] = ad[: -len(SON)].strip()
-print("Il serisi sayisi:", len(seriler))
+iller = {ad: {"fiyat": round(v[0]), "donem": v[1]} for ad, v in fiyat.items()}
 
-bugun = datetime.date.today()
-bas = f"01-01-{bugun.year - 2}"
-iller = {}
-kodlar = list(seriler)
-for i in range(0, len(kodlar), 20):
-    parca = kodlar[i:i + 20]
-    veri = get("series=" + "-".join(parca) + f"&startDate={bas}&endDate=31-12-2099&type=json")
-    if not isinstance(veri, dict):
-        continue
-    items = veri.get("items", [])
-    if i == 0:
-        print("Ornek kayit:", str(items[:1])[:300])
-    for kod in parca:
-        anahtar = kod.replace(".", "_")
-        son = None
-        for it in items:
-            v = it.get(anahtar)
-            if v not in (None, ""):
-                try:
-                    son = (float(v), str(it.get("Tarih", "")))
-                except ValueError:
-                    pass
-        if son:
-            iller[seriler[kod]] = {"fiyat": round(son[0]), "donem": son[1]}
+kl = kira_listesi()
+if kl:
+    ks, kira = oku(kl, " Konut Birim Kiraları")
+    print("Kira serisi:", len(ks), "| veri gelen:", len(kira))
+    for ad, v in kira.items():
+        if ad in iller:
+            iller[ad]["kira"] = round(v[0], 1)
+            iller[ad]["kira_donem"] = v[1]
+else:
+    print("Kira verisi bulunamadi, sadece fiyat yazilacak.")
 
-print("Veri gelen il sayisi:", len(iller))
 for ad in ("Türkiye", "Zonguldak", "Bartın"):
     print(ad, iller.get(ad))
 
@@ -72,7 +108,7 @@ if len(iller) < 10:
     print("Yeterli veri yok, dosya yazilmadi.")
     sys.exit(1)
 
-cikti = {"kaynak": "TCMB EVDS Konut Birim Fiyatları (TL/m2)", "guncelleme": bugun.isoformat(), "iller": iller}
+cikti = {"kaynak": "TCMB EVDS (TL/m2)", "guncelleme": datetime.date.today().isoformat(), "iller": iller}
 with open("referans.json", "w", encoding="utf-8") as f:
     json.dump(cikti, f, ensure_ascii=False, indent=1)
 print("referans.json yazildi")
