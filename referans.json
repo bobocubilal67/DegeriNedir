@@ -1,0 +1,314 @@
+{
+ "kaynak": "TCMB EVDS Konut Birim Fiyatları (TL/m2)",
+ "guncelleme": "2026-12-10",
+ "iller": {
+  "Türkiye": {
+   "fiyat": 53848,
+   "donem": "2026-Q3"
+  },
+  "İstanbul": {
+   "fiyat": 90740,
+   "donem": "2026-Q3"
+  },
+  "Ankara": {
+   "fiyat": 49195,
+   "donem": "2026-Q3"
+  },
+  "İzmir": {
+   "fiyat": 57562,
+   "donem": "2026-Q3"
+  },
+  "Adana": {
+   "fiyat": 42872,
+   "donem": "2026-Q3"
+  },
+  "Adıyaman": {
+   "fiyat": 27083,
+   "donem": "2026-Q3"
+  },
+  "Afyonkarahisar": {
+   "fiyat": 35856,
+   "donem": "2026-Q3"
+  },
+  "Ağrı": {
+   "fiyat": 21958,
+   "donem": "2026-Q3"
+  },
+  "Amasya": {
+   "fiyat": 36622,
+   "donem": "2026-Q3"
+  },
+  "Antalya": {
+   "fiyat": 59313,
+   "donem": "2026-Q3"
+  },
+  "Artvin": {
+   "fiyat": 33333,
+   "donem": "2026-Q3"
+  },
+  "Aydın": {
+   "fiyat": 51655,
+   "donem": "2026-Q3"
+  },
+  "Balıkesir": {
+   "fiyat": 49836,
+   "donem": "2026-Q3"
+  },
+  "Bilecik": {
+   "fiyat": 34178,
+   "donem": "2026-Q3"
+  },
+  "Bingöl": {
+   "fiyat": 33656,
+   "donem": "2026-Q3"
+  },
+  "Bitlis": {
+   "fiyat": 25962,
+   "donem": "2026-Q3"
+  },
+  "Bolu": {
+   "fiyat": 45122,
+   "donem": "2026-Q3"
+  },
+  "Burdur": {
+   "fiyat": 35025,
+   "donem": "2026-Q3"
+  },
+  "Bursa": {
+   "fiyat": 42656,
+   "donem": "2026-Q3"
+  },
+  "Çanakkale": {
+   "fiyat": 54334,
+   "donem": "2026-Q3"
+  },
+  "Çankırı": {
+   "fiyat": 30534,
+   "donem": "2026-Q3"
+  },
+  "Çorum": {
+   "fiyat": 31429,
+   "donem": "2026-Q3"
+  },
+  "Denizli": {
+   "fiyat": 45303,
+   "donem": "2026-Q3"
+  },
+  "Diyarbakır": {
+   "fiyat": 37864,
+   "donem": "2026-Q3"
+  },
+  "Edirne": {
+   "fiyat": 45882,
+   "donem": "2026-Q3"
+  },
+  "Elazığ": {
+   "fiyat": 30544,
+   "donem": "2026-Q3"
+  },
+  "Erzincan": {
+   "fiyat": 35938,
+   "donem": "2026-Q3"
+  },
+  "Erzurum": {
+   "fiyat": 28220,
+   "donem": "2026-Q3"
+  },
+  "Eskişehir": {
+   "fiyat": 42528,
+   "donem": "2026-Q3"
+  },
+  "Gaziantep": {
+   "fiyat": 34586,
+   "donem": "2026-Q3"
+  },
+  "Giresun": {
+   "fiyat": 32727,
+   "donem": "2026-Q3"
+  },
+  "Hatay": {
+   "fiyat": 30435,
+   "donem": "2026-Q3"
+  },
+  "Isparta": {
+   "fiyat": 41912,
+   "donem": "2026-Q3"
+  },
+  "Mersin": {
+   "fiyat": 40856,
+   "donem": "2026-Q3"
+  },
+  "Kars": {
+   "fiyat": 27397,
+   "donem": "2026-Q3"
+  },
+  "Kastamonu": {
+   "fiyat": 39892,
+   "donem": "2026-Q3"
+  },
+  "Kayseri": {
+   "fiyat": 30835,
+   "donem": "2026-Q3"
+  },
+  "Kırklareli": {
+   "fiyat": 44009,
+   "donem": "2026-Q3"
+  },
+  "Kırşehir": {
+   "fiyat": 28226,
+   "donem": "2026-Q3"
+  },
+  "Kocaeli": {
+   "fiyat": 46780,
+   "donem": "2026-Q3"
+  },
+  "Konya": {
+   "fiyat": 36997,
+   "donem": "2026-Q3"
+  },
+  "Kütahya": {
+   "fiyat": 35246,
+   "donem": "2026-Q3"
+  },
+  "Malatya": {
+   "fiyat": 25132,
+   "donem": "2026-Q3"
+  },
+  "Manisa": {
+   "fiyat": 43019,
+   "donem": "2026-Q3"
+  },
+  "Kahramanmaraş": {
+   "fiyat": 30000,
+   "donem": "2026-Q3"
+  },
+  "Mardin": {
+   "fiyat": 23215,
+   "donem": "2026-Q3"
+  },
+  "Muğla": {
+   "fiyat": 85869,
+   "donem": "2026-Q3"
+  },
+  "Muş": {
+   "fiyat": 27570,
+   "donem": "2026-Q3"
+  },
+  "Nevşehir": {
+   "fiyat": 36834,
+   "donem": "2026-Q3"
+  },
+  "Niğde": {
+   "fiyat": 32732,
+   "donem": "2026-Q3"
+  },
+  "Ordu": {
+   "fiyat": 42715,
+   "donem": "2026-Q3"
+  },
+  "Rize": {
+   "fiyat": 42593,
+   "donem": "2026-Q3"
+  },
+  "Sakarya": {
+   "fiyat": 42608,
+   "donem": "2026-Q3"
+  },
+  "Samsun": {
+   "fiyat": 38074,
+   "donem": "2026-Q3"
+  },
+  "Siirt": {
+   "fiyat": 28155,
+   "donem": "2026-Q3"
+  },
+  "Sinop": {
+   "fiyat": 41892,
+   "donem": "2026-Q3"
+  },
+  "Sivas": {
+   "fiyat": 30000,
+   "donem": "2026-Q3"
+  },
+  "Tekirdağ": {
+   "fiyat": 43368,
+   "donem": "2026-Q3"
+  },
+  "Tokat": {
+   "fiyat": 36388,
+   "donem": "2026-Q3"
+  },
+  "Trabzon": {
+   "fiyat": 37500,
+   "donem": "2026-Q3"
+  },
+  "Şanlıurfa": {
+   "fiyat": 27010,
+   "donem": "2026-Q3"
+  },
+  "Uşak": {
+   "fiyat": 31765,
+   "donem": "2026-Q3"
+  },
+  "Van": {
+   "fiyat": 35714,
+   "donem": "2026-Q3"
+  },
+  "Yozgat": {
+   "fiyat": 27273,
+   "donem": "2026-Q3"
+  },
+  "Zonguldak": {
+   "fiyat": 41111,
+   "donem": "2026-Q3"
+  },
+  "Aksaray": {
+   "fiyat": 35084,
+   "donem": "2026-Q3"
+  },
+  "Karaman": {
+   "fiyat": 32432,
+   "donem": "2026-Q3"
+  },
+  "Kırıkkale": {
+   "fiyat": 29412,
+   "donem": "2026-Q3"
+  },
+  "Batman": {
+   "fiyat": 29032,
+   "donem": "2026-Q3"
+  },
+  "Şırnak": {
+   "fiyat": 27389,
+   "donem": "2026-Q3"
+  },
+  "Bartın": {
+   "fiyat": 49568,
+   "donem": "2026-Q3"
+  },
+  "Iğdır": {
+   "fiyat": 31344,
+   "donem": "2026-Q3"
+  },
+  "Yalova": {
+   "fiyat": 43942,
+   "donem": "2026-Q3"
+  },
+  "Karabük": {
+   "fiyat": 38000,
+   "donem": "2026-Q3"
+  },
+  "Kilis": {
+   "fiyat": 27092,
+   "donem": "2026-Q3"
+  },
+  "Osmaniye": {
+   "fiyat": 26148,
+   "donem": "2026-Q3"
+  },
+  "Düzce": {
+   "fiyat": 32738,
+   "donem": "2026-Q3"
+  }
+ }
+}
