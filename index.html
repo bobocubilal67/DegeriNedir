@@ -67,6 +67,12 @@ function fillIlce(){const a=uniq(D.filter(x=>x.il===$("il").value).map(x=>x.ilce
 function fillMah(){opts("mahalle",uniq(D.filter(x=>x.il===$("il").value&&x.ilce===$("ilce").value).map(x=>x.mahalle)),"Tüm mahalleler")}
 $("il").onchange=fillIlce;$("ilce").onchange=fillMah;$("tur").onchange=()=>ozForm("oz",$("tur").value);
 let REF=null;
+function kiraHtml(il,tur,m2,deger){
+  const r=tur==="konut"&&REF&&REF.iller&&REF.iller[il];
+  if(!r||!r.kira||!deger)return "";
+  const k=r.kira*m2,y=k*12;
+  return `<p class="not"><strong>Kira ve geri dönüş</strong> (TCMB ${r.kira_donem||r.donem}, il ortalaması ${tl(r.kira)}/m²/ay): tahmini aylık kira yaklaşık ${tl(k)}, yıllık brüt getiri %${(y/deger*100).toFixed(1)}, geri dönüş yaklaşık ${Math.round(deger/y)} yıl. Kira ortalama bir konuta göre kabadır, bina özelliklerini yansıtmaz.</p>`;
+}
 Promise.all([fetch("data.json").then(r=>r.json()),fetch("emsaller.csv").then(r=>r.ok?r.text():"").catch(()=>""),fetch("referans.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,c,ref])=>{
   REF=ref;
   const el=parseCsv(c);
@@ -91,6 +97,7 @@ $("f").onsubmit=e=>{
     <div class="aralik">Geniş aralık: ${tl(v0*0.8)} – ${tl(v0*1.2)}</div>
     <ul class="ay">${ay0.map(a=>`<li><span>${a[0]}</span><span class="${a[1]>0?"art":"eks"}">${a[1]>0?"+":""}${a[1]}%</span></li>`).join("")}
      <li><strong>Toplam ayarlama</strong><strong>${cl0>0?"+":""}${cl0}%</strong></li></ul>
+    ${kiraHtml(il,tur,m2,v0)}
     <p class="not">Dayanak: TCMB, ${il} konut birim fiyatı ortalaması ${tl(r0.fiyat)}/m² (${r0.donem}). Mahalle farklarını yansıtmaz. Daha doğru sonuç için <a href="ekle.html" style="color:var(--acc)">emsal ekle</a>.</p>`;
     return}
   const pm=set.map(x=>x.pmn).sort((a,b)=>a-b);
@@ -109,7 +116,7 @@ $("f").onsubmit=e=>{
    <div class="band" style="left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></div>
    <div class="med" style="left:${pos(med)}"></div></div>
   <div class="alt"><span>${tl(mn)}/m²</span><span>medyan ${tl(med)}/m²</span><span>${tl(mx)}/m²</span></div>
-  ${refHtml}
+  ${refHtml}${kiraHtml(il,tur,m2,med*m2*f)}
   <ul class="ay">${ay.map(a=>`<li><span>${a[0]}</span><span class="${a[1]>0?"art":"eks"}">${a[1]>0?"+":""}${a[1]}%</span></li>`).join("")}
    <li><strong>Toplam ayarlama</strong><strong>${cl>0?"+":""}${cl}%</strong></li></ul>
   <p class="not">Kapsam: ${kapsam}. ${t.length} emsal kullanıldı${pm.length-t.length?`, ${pm.length-t.length} aykırı fiyat ayıklandı`:""}. Emsallerin kendi özellikleri önce ortalamaya indirgenir, sonra seçtiğin özellikler eklenir. Yüzdeler varsayımdır.</p>
