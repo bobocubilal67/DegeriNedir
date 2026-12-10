@@ -37,6 +37,11 @@ label.cb input{width:18px;height:18px;padding:0;accent-color:var(--acc)}
 ul.ay{list-style:none;padding:0;margin:12px 0 0;font-size:14px}
 ul.ay li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0}
 .art{color:var(--acc)}.eks{color:var(--warn)}
+.proj{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+.proj h2{font-size:18px;margin:0 0 6px}
+.proj input{width:90px;display:inline-block;padding:6px 8px;margin:0 6px}
+.proj table{margin-top:10px}
+.proj small{display:block;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -86,6 +91,26 @@ Promise.all([fetch("data.json").then(r=>r.json()),fetch("emsaller.csv").then(r=>
   fillIl();ozForm("oz","konut");
   fetch("mahalleler.json").then(r=>r.ok?r.json():{}).then(m=>{MH=m||{};fillMah()}).catch(()=>{});
 }).catch(()=>{$("sonuc").textContent="Veri yüklenemedi."});
+function kurProj(deger,il){
+  const I=REF&&REF.iller||{};
+  const r=I[il]&&I[il].degisim!=null?I[il]:(I["Türkiye"]&&I["Türkiye"].degisim!=null?I["Türkiye"]:null);
+  const kay=r?(r===I[il]?il:"Türkiye")+" konut birim fiyatı, TCMB son 12 ay ("+r.donem+")":"";
+  const g0=r?r.degisim:"";
+  $("sonuc").insertAdjacentHTML("beforeend",`<section class="proj"><h2>Gelecek fiyat tahmini</h2>
+  <p class="not">Yıllık artış varsayımı: <input id="pg" inputmode="decimal" value="${g0}">%${kay?` <br>Başlangıç değeri: ${kay}. İstersen değiştir.`:" Bir oran gir."}</p>
+  <div id="pt"></div>
+  <p class="not">Tutarlar TL cinsinden nominaldir (enflasyon dahil). Geçmiş artışın sürdüğü varsayılır, gerçek piyasa farklı olabilir. "Temkinli" sütunu artışın yarısını alır. Bu bir yatırım tavsiyesi değildir, ben finansal danışman değilim.${tur_arsa()?" Arsa için konut endeksi baz alınmıştır, arsa fiyatları farklı davranabilir.":""}</p></section>`);
+  const hesap=()=>{
+    const g=parseFloat($("pg").value.replace(",","."))/100;
+    if(isNaN(g)||g<=-0.9||g>3){$("pt").innerHTML="";return}
+    const sat=(ad,y)=>{const a=deger*Math.pow(1+g/2,y),b=deger*Math.pow(1+g,y);
+      const p=v=>{const d=Math.round((v/deger-1)*100);return `<small>${d>=0?"+":""}${d}%</small>`};
+      return `<tr><td>${ad}</td><td>${tl(a)}${p(a)}</td><td>${tl(b)}${p(b)}</td></tr>`};
+    $("pt").innerHTML=`<table><tr><th>Süre</th><th>Temkinli</th><th>Beklenen</th></tr>${sat("6 ay sonra",0.5)}${sat("1 yıl sonra",1)}${sat("3 yıl sonra",3)}</table>`;
+  };
+  $("pg").oninput=hesap;hesap();
+}
+const tur_arsa=()=>$("tur").value==="arsa";
 $("f").onsubmit=e=>{
   e.preventDefault();
   const il=$("il").value,ilce=$("ilce").value,mah=$("mahalle").value,tur=$("tur").value,m2=+$("m2").value;
@@ -106,6 +131,7 @@ $("f").onsubmit=e=>{
      <li><strong>Toplam ayarlama</strong><strong>${cl0>0?"+":""}${cl0}%</strong></li></ul>
     ${kiraHtml(il,tur,m2,v0,cp)}
     <p class="not">${ilNot} Dayanak: TCMB, ${il} konut birim fiyatı ortalaması ${tl(r0.fiyat)}/m² (${r0.donem}). Mahalle farklarını yansıtmaz.${mah?` Seçtiğin mahalle (${mah}) emsal girilmediği için hesaba yansımadı.`:""} Daha doğru sonuç için <a href="ekle.html" style="color:var(--acc)">emsal ekle</a>.</p>`;
+    kurProj(v0,il);
     return}
   const pm=set.map(x=>x.pmn).sort((a,b)=>a-b);
   const q1=q(pm,.25),q3=q(pm,.75),iqr=q3-q1;
@@ -129,6 +155,7 @@ $("f").onsubmit=e=>{
   <p class="not">Kapsam: ${kapsam}. ${t.length} emsal kullanıldı${pm.length-t.length?`, ${pm.length-t.length} aykırı fiyat ayıklandı`:""}. Emsallerin kendi özellikleri önce ortalamaya indirgenir, sonra seçtiğin özellikler eklenir. Yüzdeler varsayımdır.</p>
   <table><tr><th>Mahalle</th><th>m²</th><th>Fiyat</th><th>₺/m²</th></tr>
   ${set.map(x=>`<tr><td>${x.mahalle}</td><td>${x.m2}</td><td>${tl(x.fiyat)}</td><td>${tl(x.fiyat/x.m2)}</td></tr>`).join("")}</table>`;
+  kurProj(med*m2*f,il);
 };
 </script>
 </body>
