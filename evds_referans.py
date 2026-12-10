@@ -1,4 +1,4 @@
-import os, json, sys, time, datetime, urllib.request, urllib.error
+import os, re, json, sys, time, datetime, urllib.request, urllib.error
 
 BASE = "https://evds3.tcmb.gov.tr/igmevdsms-dis/"
 KEY = os.environ.get("EVDS_KEY", "").strip()
@@ -49,16 +49,26 @@ def oku(liste, son_ek):
         items = veri.get("items", [])
         for kod in parca:
             anahtar = kod.replace(".", "_")
+            vals = {}
             son = None
             for it in items:
                 v = it.get(anahtar)
                 if v not in (None, ""):
                     try:
-                        son = (float(v), str(it.get("Tarih", "")))
+                        fv = float(v)
+                        t = str(it.get("Tarih", ""))
+                        vals[t] = fv
+                        son = (fv, t)
                     except ValueError:
                         pass
             if son:
-                sonuc[seriler[kod]] = son
+                yoy = None
+                m = re.match(r"^(\d{4})(.*)$", son[1])
+                if m:
+                    onceki = vals.get(f"{int(m.group(1)) - 1}{m.group(2)}")
+                    if onceki:
+                        yoy = round((son[0] / onceki - 1) * 100, 1)
+                sonuc[seriler[kod]] = (son[0], son[1], yoy)
     return seriler, sonuc
 
 def kira_listesi():
@@ -103,6 +113,8 @@ for ad, v in fiyat.items():
     iller.setdefault(ad, {})
     iller[ad]["fiyat"] = round(v[0])
     iller[ad]["donem"] = v[1]
+    if v[2] is not None:
+        iller[ad]["degisim"] = v[2]
 
 kl = kira_listesi()
 if kl:
