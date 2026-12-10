@@ -359,6 +359,106 @@
    "donem": "2026-Q3",
    "kira": 186.1,
    "kira_donem": "2026-Q3"
+  },
+  "Tokat": {
+   "fiyat": 36388,
+   "donem": "2026-Q3",
+   "kira": 177.0,
+   "kira_donem": "2026-Q3"
+  },
+  "Trabzon": {
+   "fiyat": 37500,
+   "donem": "2026-Q3",
+   "kira": 177.0,
+   "kira_donem": "2026-Q3"
+  },
+  "Şanlıurfa": {
+   "fiyat": 27010,
+   "donem": "2026-Q3",
+   "kira": 157.5,
+   "kira_donem": "2026-Q3"
+  },
+  "Uşak": {
+   "fiyat": 31765,
+   "donem": "2026-Q3",
+   "kira": 158.0,
+   "kira_donem": "2026-Q3"
+  },
+  "Van": {
+   "fiyat": 35714,
+   "donem": "2026-Q3",
+   "kira": 176.7,
+   "kira_donem": "2026-Q3"
+  },
+  "Yozgat": {
+   "fiyat": 27273,
+   "donem": "2026-Q3",
+   "kira": 133.0,
+   "kira_donem": "2026-Q3"
+  },
+  "Zonguldak": {
+   "fiyat": 41111,
+   "donem": "2026-Q3",
+   "kira": 215.0,
+   "kira_donem": "2026-Q3"
+  },
+  "Aksaray": {
+   "fiyat": 35084,
+   "donem": "2026-Q3",
+   "kira": 150.8,
+   "kira_donem": "2026-Q3"
+  },
+  "Karaman": {
+   "fiyat": 32432,
+   "donem": "2026-Q3",
+   "kira": 156.4,
+   "kira_donem": "2026-Q3"
+  },
+  "Kırıkkale": {
+   "fiyat": 29412,
+   "donem": "2026-Q3",
+   "kira": 156.2,
+   "kira_donem": "2026-Q3"
+  },
+  "Batman": {
+   "fiyat": 29032,
+   "donem": "2026-Q3",
+   "kira": 155.0,
+   "kira_donem": "2026-Q3"
+  },
+  "Şırnak": {
+   "fiyat": 27389,
+   "donem": "2026-Q3"
+  },
+  "Bartın": {
+   "fiyat": 49568,
+   "donem": "2026-Q3",
+   "kira": 233.0,
+   "kira_donem": "2026-Q3"
+  },
+  "Iğdır": {
+   "fiyat": 31344,
+   "donem": "2026-Q3",
+   "kira": 152.8,
+   "kira_donem": "2026-Q3"
+  },
+  "Yalova": {
+   "fiyat": 43942,
+   "donem": "2026-Q3",
+   "kira": 222.2,
+   "kira_donem": "2026-Q3"
+  },
+  "Karabük": {
+   "fiyat": 38000,
+   "donem": "2026-Q3",
+   "kira": 194.8,
+   "kira_donem": "2026-Q3"
+  },
+  "Kilis": {
+   "fiyat": 27092,
+   "donem": "2026-Q3",
+   "kira": 146.9,
+   "kira_donem": "2026-Q3"
   }
  }
 }
