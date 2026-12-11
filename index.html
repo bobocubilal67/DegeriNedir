@@ -158,12 +158,15 @@ function arsaKaba(il,ilce,m2,mah){
   if(tarla){pm=pm*tr;hesap+=` × tarla/imarlı oranı ${tr.toFixed(3)} (Türkiye: ${tl(AR?AR.turkiye_tarla:783)} / ${tl(AR?AR.turkiye_imarli:7252)})`}
   const ay=ayarlar("arsa",oz).filter(a=>!(tarla&&a[0].startsWith("İmar durumu"))),cl=topAy(ay),v0=pm*m2*(1+cl/100);
   const lo=tarla?0.3:0.7,hi=tarla?3:1.3;
+  const kat_=AR&&AR.turkiye_imarli?pm*(1+cl/100)/AR.turkiye_imarli:0;
+  const uyari=(!tarla&&!ilA&&kat_>1.8)?`<p class="not eks"><strong>Dikkat:</strong> bu m² fiyatı Türkiye imarlı arsa ortalamasının (${tl(AR.turkiye_imarli)}) yaklaşık ${kat_.toFixed(1)} katı. Büyük şehir dışında bu yüksek olabilir; emsal veya arsa payı fazla seçilmiş olabilir. Gerçek bir m² fiyatı biliyorsan "Benzer arsa/tarla m² fiyatı" kutusuyla kontrol et.</p>`:"";
   const ilNot=!ilce?"":(ir&&ir.carpan>0?`İlçe çarpanı ×${cp} uygulandı.`:`<span class="eks"><strong>${ilce} için çarpan girilmemiş:</strong> ilçe farkı yansımıyor.</span>`);
   $("sonuc").innerHTML=`
   <p class="not eks"><strong>Kaba tahmin (${tarla?"tarla/imarsız":"arsa"}):</strong> ${ilA?"Endeksa il ortalamasına dayanıyor.":"resmî bir arsa fiyatı olmadığı için konut birim fiyatından ve Türkiye arsa/konut oranından türetildi."}</p>
   <div class="deger">${tl(v0)}</div>
   <div class="aralik">${tarla?"Çok geniş aralık":"Geniş aralık"}: ${tl(v0*lo)} – ${tl(v0*hi)}</div>
   <p class="not">Hesap: ${hesap} = ${tl(pm)}/m² (ayarlama öncesi).</p>
+  ${uyari}
   <ul class="ay">${ay.map(a=>`<li><span>${a[0]}</span><span class="${a[1]>0?"art":"eks"}">${a[1]>0?"+":""}${a[1]}%</span></li>`).join("")}
    <li><strong>Toplam ayarlama</strong><strong>${cl>0?"+":""}${cl}%</strong></li></ul>
   <p class="not">${ilNot} ${tarla&&AR?`Türkiye'de tarla/arazi m² fiyatı ${tl(AR.tarla_min)} ile ${tl(AR.tarla_max)} arasında değişiyor, bu yüzden aralık çok geniştir. `:""}Bu rakam ilan fiyatı ortalamalarına (Endeksa) dayanan kaba bir tahmindir; parselin gerçek konumu, şekli ve imar durumu farklı sonuç verir. Resmî karşılığı belediye rayiç bedeli veya ekspertiz raporudur. Daha doğru sonuç için bildiğin bir m² fiyatını "Benzer arsa/tarla m² fiyatı" kutusuna yaz veya ${lnk} (en az 3).${mah?` Seçtiğin mahalle (${mah}) hesaba yansımadı.`:""}</p>`;
