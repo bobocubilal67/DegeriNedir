@@ -55,7 +55,11 @@ ul.ay li{display:flex;justify-content:space-between;border-bottom:1px solid var(
 <label>Mahalle<select id="mahalle"></select></label>
 <label>Tür<select id="tur"><option value="konut">Konut</option><option value="arsa">Arsa</option></select></label>
 <label style="grid-column:1/-1">Alan (m²)<input id="m2" type="number" min="1" required placeholder="örn. 110"></label>
-<fieldset><legend>Değeri etkileyen özellikler</legend><div id="oz" style="display:contents"></div></fieldset>
+<fieldset><legend>Değeri etkileyen özellikler</legend><div id="oz" style="display:contents"></div>
+<div id="arsaek" style="display:none;grid-column:1/-1"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<label>Emsal (E)<select id="emsal"><option value="0.5">0,5</option><option value="1" selected>1,0</option><option value="1.5">1,5</option><option value="2">2,0</option><option value="3">3,0 ve üzeri</option></select></label>
+<label>Arsa payı (%)<input id="arsapay" value="30" inputmode="decimal"></label></div>
+<p class="not" style="margin:6px 0 0">İmar durum belgesindeki emsal (E=) değerini seç. Emsal ve arsa payı kaba tahmin için varsayımdır.</p></div></fieldset>
 <button type="submit">Değeri hesapla</button>
 </form>
 <p class="not"><a href="ekle.html" style="color:var(--acc)">Emsal ekle</a></p>
@@ -70,7 +74,7 @@ const uniq=a=>[...new Set(a)].sort((a,b)=>a.localeCompare(b,"tr"));
 function fillIl(){const rl=REF&&REF.iller?Object.keys(REF.iller).filter(k=>k!=="Türkiye"):[];opts("il",uniq(D.map(x=>x.il).concat(rl)));fillIlce()}
 function fillIlce(){const a=uniq(D.filter(x=>x.il===$("il").value).map(x=>x.ilce).concat(ILC.filter(x=>x.il===$("il").value).map(x=>x.ilce)).concat(ilcOf($("il").value)));if(a.length)opts("ilce",a);else $("ilce").innerHTML='<option value="">(tüm il)</option>';fillMah()}
 function fillMah(){opts("mahalle",uniq(D.filter(x=>x.il===$("il").value&&x.ilce===$("ilce").value).map(x=>x.mahalle).concat(mhOf($("il").value,$("ilce").value))),"Tüm mahalleler")}
-$("il").onchange=fillIlce;$("ilce").onchange=fillMah;$("tur").onchange=()=>ozForm("oz",$("tur").value);
+$("il").onchange=fillIlce;$("ilce").onchange=fillMah;$("tur").onchange=()=>{ozForm("oz",$("tur").value);$("arsaek").style.display=$("tur").value==="arsa"?"block":"none"};
 let REF=null,ILC=[],NM={},MH={};
 const nz=s=>String(s||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").trim();
 function mhOf(il,ilce){const n=nz(il);for(const k in MH)if(nz(k)===n){for(const j in MH[k])if(nz(j)===nz(ilce))return MH[k][j];return[]}return[]}
@@ -121,6 +125,27 @@ function kurProj(deger,il){
   $("pg").oninput=hesap;hesap();
 }
 const tur_arsa=()=>$("tur").value==="arsa";
+function arsaKaba(il,ilce,m2,mah){
+  const lnk='<a href="ekle.html" style="color:var(--acc)">emsal ekle</a>';
+  const rf=REF&&REF.iller&&REF.iller[il];
+  if(!rf){$("sonuc").innerHTML=`<p>Bu seçim için yeterli emsal yok (en az 3 gerekir) ve bu il için resmî veri bulunamadı. ${lnk}</p>`;return}
+  const oz=readOz("arsa");
+  if(oz.imar===2){$("sonuc").innerHTML=`<p>Tarla veya imarsız arazi için dayanak bulunamadı: değeri konut fiyatından türetmek yanıltıcı olur. Güvenilir sonuç için aynı bölgeden en az 3 emsal gir (${lnk}).</p>`;return}
+  const em=parseFloat($("emsal").value),ap=parseFloat(String($("arsapay").value).replace(",","."))/100;
+  if(!(em>0)||!(ap>0&&ap<1)){$("sonuc").innerHTML="<p>Arsa payı yüzde 1 ile 99 arasında olmalı.</p>";return}
+  const ir=ILC.find(x=>x.il===il&&x.ilce===ilce),cp=ir&&ir.carpan>0?ir.carpan:1;
+  const ay=ayarlar("arsa",oz),cl=topAy(ay),pm=rf.fiyat*em*ap*cp,v0=pm*m2*(1+cl/100);
+  const ilNot=!ilce?"":(ir&&ir.carpan>0?`İlçe çarpanı ×${cp} uygulandı.`:`<span class="eks"><strong>${ilce} için çarpan girilmemiş:</strong> ilçe farkı yansımıyor.</span>`);
+  $("sonuc").innerHTML=`
+  <p class="not eks"><strong>Kaba tahmin (arsa):</strong> resmî bir arsa fiyatı olmadığı için konut birim fiyatından türetildi.</p>
+  <div class="deger">${tl(v0)}</div>
+  <div class="aralik">Geniş aralık: ${tl(v0*0.7)} – ${tl(v0*1.3)}</div>
+  <p class="not">Hesap: ${il} konut birim fiyatı ${tl(rf.fiyat)}/m² × emsal ${em} × arsa payı %${Math.round(ap*100)}${cp!==1?" × ilçe çarpanı "+cp:""} = ${tl(pm)}/m² (ayarlama öncesi).</p>
+  <ul class="ay">${ay.map(a=>`<li><span>${a[0]}</span><span class="${a[1]>0?"art":"eks"}">${a[1]>0?"+":""}${a[1]}%</span></li>`).join("")}
+   <li><strong>Toplam ayarlama</strong><strong>${cl>0?"+":""}${cl}%</strong></li></ul>
+  <p class="not">${ilNot} Arsa değeri, arsada yapılabilecek inşaat alanının (emsal) konut değerindeki payına dayanan kaba bir yöntemle bulunur; arsa payı ve emsal varsayımdır, parselin gerçek konumu, şekli ve imar durumu farklı sonuç verir. Resmî karşılığı belediye rayiç bedeli veya ekspertiz raporudur. Daha doğru sonuç için ${lnk} (en az 3).${mah?` Seçtiğin mahalle (${mah}) hesaba yansımadı.`:""}</p>`;
+  kurProj(v0,il);
+}
 $("f").onsubmit=e=>{
   e.preventDefault();
   const il=$("il").value,ilce=$("ilce").value,mah=$("mahalle").value,tur=$("tur").value,m2=+$("m2").value;
@@ -128,6 +153,7 @@ $("f").onsubmit=e=>{
   let set=base.filter(x=>!mah||x.mahalle===mah),kapsam=mah||ilce+" geneli";
   if(mah&&set.length<3){set=base;kapsam=ilce+" geneli (mahallede emsal az)"}
   if(set.length<3){
+    if(tur==="arsa"){arsaKaba(il,ilce,m2,mah);return}
     const r0=tur==="konut"&&REF&&REF.iller&&REF.iller[il];
     if(!r0){$("sonuc").innerHTML="<p>Bu seçim için yeterli emsal yok (en az 3 gerekir) ve arsa için resmî ortalama bulunmuyor. <a href='ekle.html' style='color:var(--acc)'>Emsal ekle</a></p>";return}
     const ir=ILC.find(x=>x.il===il&&x.ilce===ilce),cp=ir&&ir.carpan>0?ir.carpan:1;
