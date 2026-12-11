@@ -58,7 +58,8 @@ ul.ay li{display:flex;justify-content:space-between;border-bottom:1px solid var(
 <fieldset><legend>Değeri etkileyen özellikler</legend><div id="oz" style="display:contents"></div>
 <div id="arsaek" style="display:none;grid-column:1/-1"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
 <label>Emsal (E)<select id="emsal"><option value="0.5">0,5</option><option value="1" selected>1,0</option><option value="1.5">1,5</option><option value="2">2,0</option><option value="3">3,0 ve üzeri</option></select></label>
-<label>Arsa payı (%)<input id="arsapay" value="30" inputmode="decimal"></label></div>
+<label>Arsa payı (%)<input id="arsapay" value="20" inputmode="decimal"></label>
+<label style="grid-column:1/-1">Benzer arsa/tarla m² fiyatı, biliyorsan (₺)<input id="arsaref" inputmode="decimal" placeholder="örn. 2500"></label></div>
 <p class="not" style="margin:6px 0 0">İmar durum belgesindeki emsal (E=) değerini seç. Emsal ve arsa payı kaba tahmin için varsayımdır.</p></div></fieldset>
 <button type="submit">Değeri hesapla</button>
 </form>
@@ -130,7 +131,16 @@ function arsaKaba(il,ilce,m2,mah){
   const rf=REF&&REF.iller&&REF.iller[il];
   if(!rf){$("sonuc").innerHTML=`<p>Bu seçim için yeterli emsal yok (en az 3 gerekir) ve bu il için resmî veri bulunamadı. ${lnk}</p>`;return}
   const oz=readOz("arsa");
-  if(oz.imar===2){$("sonuc").innerHTML=`<p>Tarla veya imarsız arazi için dayanak bulunamadı: değeri konut fiyatından türetmek yanıltıcı olur. Güvenilir sonuç için aynı bölgeden en az 3 emsal gir (${lnk}).</p>`;return}
+  const kp=parseFloat(String($("arsaref").value).replace(",","."));
+  if(kp>0){
+    const v1=kp*m2,em0=parseFloat($("emsal").value),ip=Math.round(kp/(rf.fiyat*em0)*100);
+    $("sonuc").innerHTML=`
+    <p class="not eks"><strong>Senin verdiğin fiyata dayalı tahmin:</strong> bildiğin benzer parselin m² fiyatı baz alındı.</p>
+    <div class="deger">${tl(v1)}</div>
+    <div class="aralik">Aralık (±%25): ${tl(v1*0.75)} – ${tl(v1*1.25)}</div>
+    <p class="not">${tl(kp)}/m² × ${m2} m². Parseli benzer kabul ettiğim için imar, eğim veya yola cephe ayarlaması uygulanmadı. Farklılık varsa kutudaki fiyatı buna göre düzelt. Bu fiyat, ${il} konut fiyatına (${tl(rf.fiyat)}/m²) ve seçtiğin emsale (${em0}) göre <strong>arsa payının yaklaşık %${ip}</strong> olduğunu gösterir. Bu oranı "Arsa payı" kutusuna yazıp aynı bölgedeki diğer parseller için de kullanabilirsin. Tek bir fiyattan çıkan sonuç kesin değildir; daha sağlam sonuç için aynı bölgeden en az 3 emsal gir (${lnk}).${mah?` Seçtiğin mahalle (${mah}) hesaba yansımadı.`:""}</p>`;
+    kurProj(v1,il);return}
+  if(oz.imar===2){$("sonuc").innerHTML=`<p>Tarla veya imarsız arazi için dayanak bulunamadı: değeri konut fiyatından türetmek yanıltıcı olur. Aşağıdaki seçeneklerden birini dene: <strong>(1)</strong> arazi imarlıysa İmar durumunu "Konut imarlı" yap. <strong>(2)</strong> "Benzer arsa/tarla m² fiyatı" kutusuna bölgeden bildiğin bir m² fiyatı yaz. <strong>(3)</strong> Aynı bölgeden en az 3 emsal gir (${lnk}).</p>`;return}
   const em=parseFloat($("emsal").value),ap=parseFloat(String($("arsapay").value).replace(",","."))/100;
   if(!(em>0)||!(ap>0&&ap<1)){$("sonuc").innerHTML="<p>Arsa payı yüzde 1 ile 99 arasında olmalı.</p>";return}
   const ir=ILC.find(x=>x.il===il&&x.ilce===ilce),cp=ir&&ir.carpan>0?ir.carpan:1;
