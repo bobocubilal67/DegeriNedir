@@ -5,6 +5,7 @@ const K={
 konut:[
 {id:"yas",t:"Bina yaşı",o:[["0–5 yıl",8],["6–15 yıl",0],["16–25 yıl",-7],["26+ yıl",-14]],d:1},
 {id:"kat",t:"Kat",o:[["Zemin/bodrum",-6],["Ara kat",0],["En üst kat",-3]],d:1},
+{id:"oda",t:"Oda sayısı",o:[["1+1",8],["2+1",3],["3+1",0],["4+1 ve üzeri",-4]],d:2},
 {id:"otopark",t:"Otopark",o:[["Yok",0],["Açık",1.5],["Kapalı",3.5]],d:0},
 {id:"asansor",t:"Asansör",v:3},{id:"havuz",t:"Havuz",v:4},{id:"guvenlik",t:"Güvenlik",v:3},
 {id:"hastane",t:"Hastane yakın",v:2},{id:"okul",t:"Okul yakın",v:2},{id:"kamu",t:"Kamu kurumu yakın",v:1}],
