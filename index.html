@@ -79,6 +79,8 @@ function fillIlce(){const a=uniq(D.filter(x=>x.il===$("il").value).map(x=>x.ilce
 function fillMah(){opts("mahalle",uniq(D.filter(x=>x.il===$("il").value&&x.ilce===$("ilce").value).map(x=>x.mahalle).concat(mhOf($("il").value,$("ilce").value))),"Tüm mahalleler")}
 $("il").onchange=fillIlce;$("ilce").onchange=fillMah;$("tur").onchange=()=>{ozForm("oz",$("tur").value);$("arsaek").style.display=$("tur").value==="arsa"?"block":"none"};
 let REF=null,ILC=[],NM={},MH={},AR=null;
+const OTOALAN=true;
+$("m2").oninput=()=>{$("m2").dataset.auto=""};
 const nz=s=>String(s||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").trim();
 function mhOf(il,ilce){const n=nz(il);for(const k in MH)if(nz(k)===n){for(const j in MH[k])if(nz(j)===nz(ilce))return MH[k][j];return[]}return[]}
 function ilcOf(il){const n=nz(il);for(const k in NM)if(nz(k)===n)return NM[k];for(const k in NM){const m=nz(k);if(m.startsWith(n)||n.startsWith(m))return NM[k]}return[]}
