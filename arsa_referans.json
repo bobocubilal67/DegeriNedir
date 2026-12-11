@@ -1,0 +1,12 @@
+{
+ "kaynak": "Endeksa / Emlakjet 2026 (ilan fiyatı bazlı ortalamalar; Emlakjet sayfalarıyla karşılaştırıldı)",
+ "turkiye_imarli": 7252,
+ "turkiye_tarla": 783,
+ "tarla_min": 141,
+ "tarla_max": 3445,
+ "iller": {"İstanbul": 20737, "İzmir": 12890, "Antalya": 11374},
+ "yillik_imarli": 23,
+ "kay_imarli": "Türkiye geneli arsa, son 12 ay (Mart 2026, Endeksa)",
+ "yillik_tarla": 14.2,
+ "kay_tarla": "Türkiye geneli satılık arazi, son 12 ay (Haziran 2026, Emlakjet/Endeksa)"
+}
